@@ -10,6 +10,8 @@ cask "puertito" do
   desc "Menu bar app that lists local dev servers by port and project"
   homepage "https://github.com/Blancochuy/puertito"
 
+  depends_on :macos
+
   app "puertito.app"
 
   uninstall quit: "dev.blancochuy.puertito"
