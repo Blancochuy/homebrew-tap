@@ -1,0 +1,25 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install and uninstall from this checkout
+        run: |
+          brew tap-new --no-git test/local
+          mkdir -p "$(brew --repository test/local)/Casks"
+          cp Casks/*.rb "$(brew --repository test/local)/Casks/"
+          brew style --cask test/local/puertito
+          brew install --cask test/local/puertito
+          codesign --verify --deep /Applications/puertito.app
+          plutil -extract CFBundleShortVersionString raw /Applications/puertito.app/Contents/Info.plist
+          brew uninstall --cask puertito
+          test ! -e /Applications/puertito.app
